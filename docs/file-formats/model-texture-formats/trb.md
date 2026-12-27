@@ -62,24 +62,33 @@ N.B.: This chunk is in Big Endian.
 | --- | --- | --- | --- |
 | 0x0 | 0x4 | UInt32 | FourCC. Always 0x47544558 (GTEX), Game Texture? |
 | 0x4 | 0x1 | UInt8 | Version |
-| 0x5 | 0x1 | UInt8 | Unknown |
+| 0x5 | 0x1 | UInt8 | [Platform](#platform) |
 | 0x6 | 0x1 | UInt8 | [Texture format](#texture-format) |
 | 0x7 | 0x1 | UInt8 | Mipmap Count |
 | 0x8 | 0x1 | UInt8 | Unknown (srgb flag or something ?) |
 | 0x9 | 0x1 | UInt8 | [Texture type](#texture-type) |
 | 0xA | 0x2 | UInt16 | Width |
 | 0xC | 0x2 | UInt16 | Height |
-| 0xE | 0x2 | UInt16 | Depth |
+| 0xE | 0x2 | UInt16 | Depth (only when Version is 3) |
 | 0x10 | 0x4 | UInt32 | Mipmap information offset (relative to the GTEX start) |
 | 0x14 | 0x4 | UInt32 | Reserved (always null) |
 | Mip Info Offset | 0x8 x Mipmap Count | [Mipmap Specs](#mipmap-specs)[Mipmap Count] | The mipmaps' information |
+
+### Platform
+
+| Value | Format |
+| --- | --- |
+| 0x1 | win32 |
+| 0x2 | ps3 |
+| 0x3 | x360 |
 
 #### Texture Format
 
 | Value | Format |
 | --- | --- | 
-| 0x3 | R8G8B8A8 (Can have Mips)|
-| 0x4 | R8G8B8A8 (No Mips)| 
+| 0x3 | R8G8B8A8 (Type 3???)|
+| 0x4 | R8G8B8A8 | 
+| 0x5 | R8 (single channel image) |
 | 0x18 | DXT1 | 
 | 0x19 | DXT3 | 
 | 0x1A | DXT5 |
@@ -88,9 +97,11 @@ N.B.: This chunk is in Big Endian.
 
 | Value | Type |
 | --- | --- |
-| 0x0 | Classic |
-| 0x1 | Cubemap |
-| 0x2 | Volumemap |
+| 0x0 | "Classic" | 
+| 0x1 | "Cubemap" | 
+| 0x2 | "Volumemap" | 
+| 0x4 | "Classic (Swizzled)" only on ps3 or x360 platforms |
+| 0x5 | "Cubemap (Swizzled)" only on ps3 or x360 platforms |
 
 #### Mipmap Specs
 
