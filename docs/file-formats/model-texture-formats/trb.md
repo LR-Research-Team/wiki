@@ -74,7 +74,7 @@ N.B.: This chunk is in Big Endian.
 | 0x14 | 0x4 | UInt32 | Reserved (always null) |
 | Mip Info Offset | 0x8 x Mipmap Count | [Mipmap Specs](#mipmap-specs)[Mipmap Count] | The mipmaps' information |
 
-### Platform
+#### Platform
 
 | Value | Format |
 | --- | --- |
