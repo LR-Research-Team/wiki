@@ -65,7 +65,7 @@ N.B.: This chunk is in Big Endian.
 | 0x5 | 0x1 | UInt8 | [Platform](#platform) |
 | 0x6 | 0x1 | UInt8 | [Texture format](#texture-format) |
 | 0x7 | 0x1 | UInt8 | Mipmap Count |
-| 0x8 | 0x1 | UInt8 | Unknown (srgb flag or something ?) |
+| 0x8 | 0x1 | UInt8 | Unknown flag (used as Volumemap texture's depth count, when Version is 1 or 2) |
 | 0x9 | 0x1 | UInt8 | [Texture type](#texture-type) |
 | 0xA | 0x2 | UInt16 | Width |
 | 0xC | 0x2 | UInt16 | Height |
